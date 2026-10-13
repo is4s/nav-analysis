@@ -99,7 +99,11 @@ def plot_pva(log_data: LogData[PvaData], save_dir=None) -> None:
             ned_sig = data.ned_sig.T
             vel_error = data.vel - truth.vel
             vel_sig = data.vel_sig.T
-            tilt_error = calc_tilts(truth.rpy, data.rpy).T if data.rpy.size else None
+            tilt_error = (
+                np.rad2deg(calc_tilts(np.deg2rad(truth.rpy), np.deg2rad(data.rpy)).T)
+                if data.rpy.size
+                else None
+            )
             tilt_sig = data.tilt_sig.T if data.rpy.size else None
 
             # Add error to shared plot
