@@ -3,6 +3,7 @@ import numpy as np
 from aspn23_xtensor import to_seconds
 from navanalysis.lcm.data import ImuData, PvaData
 from navanalysis.lcm.interpolation import interpolate_pva_advanced
+from scipy.signal import savgol_filter
 
 from .LogReader import LogReader
 
@@ -57,9 +58,12 @@ class ImuLogReader(LogReader[ImuData | PvaData]):
             pva_data.vel = pva_data.vel[::downsample_factor]
             pva_data.rpy = pva_data.rpy[::downsample_factor]
 
-        # Evenly space timestamps
-        pva_data.time = np.linspace(
-            pva_data.time[0], pva_data.time[-1] + desired_dt, len(pva_data.time)
+        # Smooth downsampled position
+        pva_data.llh = savgol_filter(
+            pva_data.llh,
+            window_length=50,
+            polyorder=2,
+            axis=0,
         )
 
         # Interpolate PVA to 100 Hz
