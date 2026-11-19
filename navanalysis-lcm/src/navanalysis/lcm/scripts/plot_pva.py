@@ -107,10 +107,10 @@ def plot_pva(log_data: LogData[PvaData], save_dir=None) -> None:
             tilt_sig = data.tilt_sig.T if data.rpy.size else None
 
             # Add error to shared plot
-            shared_pos_err_plot.add_data('Error', data.time, pos_error)
-            shared_vel_err_plot.add_data('Error', data.time, vel_error)
+            shared_pos_err_plot.add_data(data.label, data.time, pos_error)
+            shared_vel_err_plot.add_data(data.label, data.time, vel_error)
             if tilt_error is not None:
-                shared_tilt_err_plot.add_data('Error', data.time, tilt_error)
+                shared_tilt_err_plot.add_data(data.label, data.time, tilt_error)
 
             # Individual position error w/ sigma plot for each channel
             pos_err_plot = Plot(
