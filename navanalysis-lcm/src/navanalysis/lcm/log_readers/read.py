@@ -32,11 +32,14 @@ data_type_to_aspn_type: dict[type[DataType], tuple[Any, ...]] = {
         aspn23_lcm.measurement_velocity,
         aspn23_lcm.measurement_delta_position,
     ),
+    TimeData: (
+        aspn23_lcm.measurement_time,
+        aspn23_lcm.measurement_time_difference,
+    ),
     VelData: (
         aspn23_lcm.measurement_velocity,
         aspn23_lcm.measurement_position_velocity_attitude,
     ),
-    TimeData: (aspn23_lcm.measurement_time,),
 }
 
 
@@ -95,17 +98,6 @@ def read_pva(
     return log_reader.read_log()
 
 
-def read_time(logfile: str, read_all: bool) -> LogData[TimeData]:
-    aspn_types = data_type_to_aspn_type[TimeData]
-    log_reader = TimeLogReader(
-        logfile,
-        aspn_types,
-        read_all,
-        config_file=CONFIG_FILE,
-    )
-    return log_reader.read_log()
-
-
 def read_speed(logfile: str, read_all: bool) -> LogData[SpeedData]:
     aspn_types = data_type_to_aspn_type[SpeedData]
     log_reader = SpeedLogReader(
@@ -124,5 +116,24 @@ def read_vel(logfile: str, read_all: bool) -> LogData[VelData]:
         aspn_types,
         read_all,
         CONFIG_FILE,
+    )
+    return log_reader.read_log()
+
+
+def read_time(
+    logfile: str,
+    read_all: bool,
+    truth_channel: str | None = None,
+    filter_channel: str | None = None,
+    state_labels: list[str] | None = None,
+) -> LogData[TimeData | FilterData]:
+    aspn_types = data_type_to_aspn_type[TimeData]
+    log_reader = TimeLogReader(
+        logfile,
+        aspn_types,
+        read_all,
+        truth_channel=truth_channel,
+        filter_channel=filter_channel,
+        state_labels=state_labels,
     )
     return log_reader.read_log()

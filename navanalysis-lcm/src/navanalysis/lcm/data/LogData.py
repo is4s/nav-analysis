@@ -7,7 +7,7 @@ from .Data import DataType
 
 class LogData(Generic[DataType]):
     logfile: str
-    truth_channel: str
+    truth_channel: str | None
     t0: TypeTimestamp
     data: dict[str, DataType]
 

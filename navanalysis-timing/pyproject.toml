@@ -1,0 +1,37 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.11.3,<0.12" ]
+
+[project]
+name = "navanalysis-timing"
+version = "0.1.2"
+description = "Analysis tools for timing logs."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = [ "LICENSE" ]
+authors = [ { name = "IS4S", email = "pntos@is4s.com" } ]
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "allantools>=2024.6",
+    "matplotlib>=3.9.3",
+    "navanalysis-lcm",
+    "numpy",
+    "plotly>=7.1.0",
+]
+scripts.avar = "navanalysis.timing.scripts.plot_avar:main"
+scripts.plot_timing_filter = "navanalysis.timing.scripts.plot_timing_filter_states:main"
+scripts.plot_timing_filter_error = "navanalysis.timing.scripts.plot_timing_filter_error:main"
+scripts.timing-kit-validation = "navanalysis.timing.scripts.plot_timing_kit_validation:main"
+scripts.wrt_ref = "navanalysis.timing.scripts.plot_clk_wrt_ref:main"
+scripts.wrt_truth = "navanalysis.timing.scripts.plot_clk_wrt_truth:main"
+
+[tool.uv]
+build-backend.module-name = "navanalysis.timing"

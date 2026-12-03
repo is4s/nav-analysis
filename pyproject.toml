@@ -20,6 +20,7 @@ dependencies = []
 dev = [
     "navanalysis-lcm",
     "navanalysis-ros",
+    "navanalysis-timing",
     "pip>=24.0",
     "pyproject-fmt>=2.7",
     "ruff>=0.4.5",
@@ -29,6 +30,7 @@ dev = [
 [tool.uv]
 sources.navanalysis-lcm = { workspace = true }
 sources.navanalysis-ros = { workspace = true }
+sources.navanalysis-timing = { workspace = true }
 # While pypi is default index, this enables wheels to be published via:
 #   uv publish --index pypi --username __token__
 # Provided you have pypi credentials saved via `uv auth login`
@@ -36,13 +38,13 @@ index = [
     { name = "pypi", url = "https://pypi.org/simple", publish-url = "https://pypi.org" }
 ]
 package = false
-workspace.members = [ "navanalysis-lcm", "navanalysis-ros" ]
+workspace.members = [ "navanalysis-lcm", "navanalysis-ros", "navanalysis-timing" ]
 
 [tool.ruff]
 format.quote-style = "single"
 lint.select = [ "D", "D213" ]
 lint.extend-select = [ "I" ]
-lint.ignore = [ "D212", "D417" ]
+lint.ignore = [ "D103", "D212", "D417" ]
 lint.per-file-ignores."navanalysis-lcm/*" = [ "D" ]
 lint.per-file-ignores."navanalysis-ros/*" = [ "D" ]
 lint.isort.combine-as-imports = true

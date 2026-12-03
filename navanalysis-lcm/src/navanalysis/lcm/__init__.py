@@ -12,7 +12,7 @@ from .data.PosData import PosData as PosData
 from .data.PvaData import PvaData as PvaData
 from .data.RangeRateData import RangeRateData as RangeRateData
 from .data.SpeedData import SpeedData as SpeedData
-from .data.TimeData import TimeData as TimeData
+from .data.TimeData import ClockTimeFrame as ClockTimeFrame, TimeData as TimeData
 from .data.VelData import VelData as VelData
 from .error import calc_drms as calc_drms, calc_tilts as calc_tilts
 from .interpolation import (
